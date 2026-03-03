@@ -1,0 +1,61 @@
+@startuml
+title Wear OS Heart Rate End-to-End Flow
+
+skinparam BackgroundColor #FFFFFF
+skinparam sequence {
+	ArrowThickness 2
+	LifeLineBorderColor #5B5B5B
+	LifeLineBackgroundColor #F8F8F8
+	ParticipantBorderColor #4B4B4B
+	ParticipantBackgroundColor #F2F6FF
+	ActorBorderColor #4B4B4B
+	ActorBackgroundColor #FFF7E6
+}
+
+actor User
+box "Wear OS" #EEF5FF
+participant "Wear App\nUI + Bridge" as Wear
+participant "Health Services\nMeasureClient" as HS
+end box
+
+box "Python Backend" #F3FFF2
+participant "FastAPI" as Py
+database "Ring Buffer" as RB
+end box
+
+participant "Viewer\n(Dashboard/CLI)" as Viewer
+
+== Session Start ==
+User -> Wear: Tap Start
+Wear -> HS: registerMeasureCallback(HEART_RATE_BPM)
+HS --> Wear: bpm update (ex: 102)
+
+== Data Ingest ==
+alt HTTP mode
+	Wear -> Py: POST /ingest {bpm, ts, source}
+	Py -> RB: append(sample)
+	RB --> Py: ok
+	Py --> Wear: 200 OK
+else WebSocket mode
+	Wear -> Py: WS send {bpm, ts, source}
+	Py -> RB: append(sample)
+	RB --> Py: ok
+	Py --> Wear: ack
+end
+
+== Data Query ==
+Viewer -> Py: GET /latest
+Py -> RB: latest()
+RB --> Py: HeartRateSample
+Py --> Viewer: bpm + source + ts
+
+Viewer -> Py: GET /series?seconds=30
+Py -> RB: window(30)
+RB --> Py: sample[]
+Py --> Viewer: 30-sec time series
+
+== Session End ==
+User -> Wear: Tap Stop
+Wear -> HS: unregisterMeasureCallback()
+
+@enduml

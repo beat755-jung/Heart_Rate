@@ -1,0 +1,10 @@
+# [Python 관련]
+.venv/
+venv/
+
+# [환경 변수 및 설정]
+.idea/
+
+# [OS & 로그]
+*.log
+Thumbs.db
