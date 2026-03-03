@@ -45,3 +45,19 @@ python -m app.run_simulator
 - Android Health Services: https://developer.android.com/health-and-fitness/health-services
 - Android Health Samples: https://github.com/android/health-samples/tree/main/health-services
 - Samsung Health SDK: https://developer.samsung.com/health
+
+
+# git
+- 터미널을 열고 해당 경로로 이동 : cd /d D:\Health\Heart_Rate
+- Git 저장소를 초기화 : git init
+- .gitignore 설정 : .venv/
+- 모든 파일을 준비 영역(Staging Area)에 올립니다 : git add .
+- 현재 상태를 설명하는 메시지와 함께 기록을 남깁니다. : git commit -m "Initial commit: Heart Rate project setup"
+- GitHub 연결 및 업로드(Push) : git remote add origin https://github.com/사용자명/Heart_Rate.git
+- 기본 브랜치 이름을 main으로 바꿉니다. (최신 기준) : git branch -M main
+- 파일을 GitHub로 최종 업로드합니다. : git push -u origin main
+- 처음 세팅 이후에는 아래 세 줄만 기억 :
+- 1. git add . (수정된 파일 담기)
+  2. git commit -m "수정 내용 적기" (기록하기)
+  3. git push (GitHub에 올리기)
+
